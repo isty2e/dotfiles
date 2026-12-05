@@ -9,7 +9,7 @@ export MISE_AUTO_INSTALL=false MISE_NOT_FOUND_AUTO_INSTALL=false MISE_OFFLINE=tr
 
 pixi_usable() {
     version=$("$1" --version 2>/dev/null) || return 1
-    "$python" -c 'import re, sys; m = re.match(r"pixi (\d+)\.(\d+)", sys.argv[1]); sys.exit(not m or tuple(map(int, m.groups())) < (0, 81))' "$version"
+    "$python" -c 'import re, sys; m = re.match(r"pixi (\d+)\.(\d+)", sys.argv[1]); sys.exit(not m or tuple(map(int, m.groups())) < (0, 85))' "$version"
 }
 
 find_tool() (
@@ -41,7 +41,7 @@ if [ -z "${PIXI+x}" ]; then
     fi
     if [ -n "$PIXI" ]; then
         if ! pixi_usable "$PIXI"; then
-            printf 'Skipping native Pixi check: Pixi 0.81 or newer is unavailable\n'
+            printf 'Skipping native Pixi check: Pixi 0.85 or newer is unavailable\n'
             PIXI=
         fi
     fi

@@ -1,10 +1,10 @@
 [workspace]
 name = "base"
-requires-pixi = ">=0.81.0"
+requires-pixi = ">=0.85.0"
 channels = ["pytorch", "bioconda", "conda-forge"]
 platforms = [
-  { name = "mac", platform = "osx-arm64", macos = "14.0" },
-  { name = "linux-cuda", platform = "linux-64", cuda = "12.8" },
+  { name = "mac", subdir = "osx-arm64", macos = "14.0" },
+  { name = "linux-cuda", subdir = "linux-64", cuda = "12.8" },
 ]
 
 [dependencies]

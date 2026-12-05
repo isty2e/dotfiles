@@ -74,10 +74,6 @@ name = "identedit"
 source = { git = "https://github.com/isty2e/identedit.git", path = "skills/identedit", ref = "main" }
 
 [[skill]]
-name = "oracle"
-source = { git = "https://github.com/steipete/oracle.git", path = "skills/oracle", ref = "main" }
-
-[[skill]]
 name = "pi-subagent-review-process"
 source = { git = "https://github.com/isty2e/agent-skills.git", path = "pi-subagent-review-process", ref = "main" }
 targets = ["pi"]
@@ -89,10 +85,6 @@ source = { git = "https://github.com/jlevy/repren.git", path = "repren/skills", 
 [[skill]]
 name = "socratic-tutor"
 source = { git = "https://github.com/janestreet/agent_skills.git", path = "socratic-tutor", ref = "master" }
-targets = ["codex", "claude-code", "opencode", "pi", "antigravity-cli"]
-
-[skill.target.pi]
-install_to = "~/.agents/skills"
 
 # Pi package declaration order defines runtime precedence. Preserve this sequence.
 [[extension]]

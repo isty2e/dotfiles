@@ -10,7 +10,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "workspaces/pixi-base/pixi.toml"
 PIXI = os.environ.get("PIXI")
 
 
-@unittest.skipUnless(PIXI, "set PIXI to a Pixi 0.81+ executable, not a manager shim")
+@unittest.skipUnless(PIXI, "set PIXI to a compatible executable, not a manager shim")
 class PixiManifestTests(unittest.TestCase):
     def test_native_metadata_read_preserves_manifest_without_installing(self) -> None:
         assert PIXI is not None

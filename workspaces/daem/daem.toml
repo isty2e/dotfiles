@@ -116,6 +116,13 @@ scope = "global"
 source = { host_source = "npm:@howaboua/pi-codex-conversion" }
 
 [[extension]]
+id = "pi-codex-provider"
+carrier = "pi-package"
+targets = ["pi"]
+scope = "global"
+source = { host_source = "npm:@howaboua/pi-codex-provider" }
+
+[[extension]]
 id = "pi-codex-web-run"
 carrier = "pi-package"
 targets = ["pi"]

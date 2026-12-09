@@ -294,6 +294,8 @@ commands, or migrations. Its admission rule decides whether an instance is cover
      contract representation -> `contract-representation-audit`; unclear architecture assembly ->
      `engineering-style-contract`. Implement accepted cuts through the normal workflow.
 - Direct routes:
+  - batches or multi-contributor results where some items or contributors can fail, be missing, be unsupported, or not
+    apply (including fail-fast), or result validity under degradation or fallback -> `degradation-contract-audit`
   - scattered, competing, or bypassable interpretation of one accepted contract -> `contract-representation-audit`
   - unclear helper/service/free-function ownership -> `model-responsibility-audit`, especially for behavior interpreting
     one model's facts

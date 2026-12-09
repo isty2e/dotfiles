@@ -460,3 +460,13 @@ Select by current evidence need; these are alternatives, not a sequence.
   suitable source; `rg` may suffice without an index.
 
 <!-- WORKSPACE_SEARCH_END -->
+
+<!-- RESEARCH_STEERING_START -->
+
+## Research Steering
+
+- Before a first design or transfer that could dominate the cost of the requested result or change the conclusion,
+  or when local gains leave the original gap largely open or unexplained, apply **Check the approach before tuning it**
+  in `research-steering` (§3). For engineering outside research, use that section; routine fixes alone do not trigger it.
+
+<!-- RESEARCH_STEERING_END -->

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@45b8a7ce7be7ab96fff8ca73ee082cfb54a63496 -->
+<!-- BASE: Standigm/agent-commons@b126f0f8b1aeaad0b1bcf8edcd5f0836a9c4a818 -->
 
 Repository-agnostic working rules for coding agents.
 
@@ -299,6 +299,9 @@ commands, or migrations. Its admission rule decides whether an instance is cover
     filename alone does not establish ownership
   - batches or multi-contributor results where some items or contributors can fail, be missing, be unsupported, or not
     apply (including fail-fast), or result validity under degradation or fallback -> `degradation-contract-audit`
+  - before choosing a key, assigning a status, or acting on a value or check, identify which cases can yield the same
+    result. Distinguish source identity from equivalence for both the current decision and those affected downstream; if
+    unclear -> `ontology-hardening`
   - scattered, competing, or bypassable interpretation of one accepted contract -> `contract-representation-audit`
   - unclear helper/service/free-function ownership -> `model-responsibility-audit`, especially for behavior interpreting
     one model's facts

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@96a4ae40858d9633fe89df3c1b815ca278dc4276 -->
+<!-- BASE: Standigm/agent-commons@45b8a7ce7be7ab96fff8ca73ee082cfb54a63496 -->
 
 Repository-agnostic working rules for coding agents.
 
@@ -294,6 +294,9 @@ commands, or migrations. Its admission rule decides whether an instance is cover
      contract representation -> `contract-representation-audit`; unclear architecture assembly ->
      `engineering-style-contract`. Implement accepted cuts through the normal workflow.
 - Direct routes:
+  - before adding or splitting a source file, inspect the destination and its siblings. If the destination module does
+    not own the responsibility or ownership is unclear, use `package-taxonomy` to choose the placement. A matching
+    filename alone does not establish ownership
   - batches or multi-contributor results where some items or contributors can fail, be missing, be unsupported, or not
     apply (including fail-fast), or result validity under degradation or fallback -> `degradation-contract-audit`
   - scattered, competing, or bypassable interpretation of one accepted contract -> `contract-representation-audit`

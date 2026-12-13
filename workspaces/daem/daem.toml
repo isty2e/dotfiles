@@ -64,7 +64,7 @@ source = { git = "https://github.com/ast-grep/agent-skill.git", path = "ast-grep
 
 [[skill]]
 name = "daem"
-source = { git = "https://github.com/isty2e/daem.git", path = "skills/daem", ref = "main" }
+source = { git = "https://github.com/isty2e/daem.git", path = "skills/daem", ref = "refs/tags/v0.7.2" }
 targets = ["codex", "claude-code", "pi", "antigravity-cli"]
 
 [skill.target.pi]

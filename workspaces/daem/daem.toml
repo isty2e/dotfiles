@@ -45,6 +45,7 @@ source = { git = "https://github.com/Standigm/agent-commons.git", path = "skills
 [[skill_group]]
 names = [
   "adaptive-delegation",
+  "categorical-design",
   "durable-knowledge",
   "github-math-comment",
   "jujutsu",

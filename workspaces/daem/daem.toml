@@ -152,13 +152,6 @@ scope = "global"
 source = { host_source = "npm:pi-transcript-ui" }
 
 [[extension]]
-id = "sol-pi"
-carrier = "pi-package"
-targets = ["pi"]
-scope = "global"
-source = { host_source = "git:github.com/NVlabs/SoL-Pi" }
-
-[[extension]]
 id = "memlet"
 carrier = "pi-package"
 targets = ["pi"]

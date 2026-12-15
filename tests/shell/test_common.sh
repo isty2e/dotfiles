@@ -30,6 +30,7 @@ fi
 
 cd "$TEST_WORK"
 unset PI_CLIPBOARD_OSC52
+unset OPENSPEC_NO_COMPLETIONS OPENSPEC_TELEMETRY
 unset EDITOR VISUAL
 _dotfiles_shell_dir=$TEST_SHELL_DIR
 . "$_dotfiles_shell_dir/platforms/init.sh"
@@ -39,6 +40,7 @@ _dotfiles_shell_dir=$TEST_SHELL_DIR
 [ "$EDITOR" = hx ]
 [ "$VISUAL" = hx ]
 sh -c '[ "$PI_CLIPBOARD_OSC52" = 1 ]'
+sh -c '[ "$OPENSPEC_NO_COMPLETIONS" = 1 ] && [ "$OPENSPEC_TELEMETRY" = 0 ]'
 [ -n "$SQUEUE_FORMAT" ]
 before=$PWD
 eval 'n'

@@ -9,6 +9,10 @@ alias v='nvim -p'
 # Pi clipboard
 export PI_CLIPBOARD_OSC52="${PI_CLIPBOARD_OSC52:-1}"
 
+# OpenSpec
+export OPENSPEC_NO_COMPLETIONS=1
+export OPENSPEC_TELEMETRY=0
+
 # Directory listings
 alias l='ls -lh'
 alias ll='ls -lh'

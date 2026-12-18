@@ -70,7 +70,7 @@ install_to = "~/.agents/skills"
 
 [[skill]]
 name = "identedit"
-source = { git = "https://github.com/isty2e/identedit.git", path = "skills/identedit", ref = "main" }
+source = { git = "https://github.com/isty2e/identedit.git", path = "skills/identedit", ref = "refs/tags/v0.9.0" }
 
 [[skill]]
 name = "repren"

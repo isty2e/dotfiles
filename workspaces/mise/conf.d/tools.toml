@@ -37,7 +37,7 @@ fzf = "latest"
 yazi = { version = "latest", libc = "musl" }
 ast-grep = "latest"
 codegraph = "latest"
-"npm:@zvec/zvec-grep" = "latest"
+"npm:@zvec/zvec-grep" = { version = "latest", allow_builds = ["@zvec/zvec-grep"] }
 
 # Repository delivery and task execution
 github-cli = "latest"

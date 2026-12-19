@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@f37e57fcbe7eb66c0462b04cd2b477046101eb90 -->
+<!-- BASE: Standigm/agent-commons@1773622688a3b37b4aa0edd43c28f4134a923e99 -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -493,7 +493,8 @@ For user-facing conversation, work reports and human-facing explanatory document
 - Korean titles, headings and equivalents including bold chat labels: descriptive phrases, not sentences
   (`전체를 다시 검토한 이유`, not `왜 전체를 다시 검토했나`).
 
-Before delivering a requested human-facing document, load and apply `humanizer` after factual checks.
+For requested human-facing documents, check facts, then load and apply `humanizer` before delivery. Run required render
+checks on final text. Recheck affected claims and output after edits.
 
 <!-- PERSONAL_START -->
 
@@ -509,6 +510,12 @@ Before delivering a requested human-facing document, load and apply `humanizer` 
 
 ### Execution
 
+- By default, load and apply `categorical-reasoning` for nontrivial design, implementation, debugging, review,
+  refactoring, optimization and test design.
+- Before VCS writes, identify the owning workspace (check nesting). For jj, including colocated Git, load and
+  apply `jujutsu` first.
+- Before repository design or implementation, check for maintained LikeC4 models. If present, load and apply
+  `likec4-modeling`. Fixtures and archives alone don't count.
 - Test behavior and contracts. Don't test docs by matching prose or APIs by symbol presence or absence. For literal
   output contracts, test the producer, not its documentation.
 - Before editing home config, find its canonical source and check how edits take effect. For these dotfiles see
@@ -549,7 +556,7 @@ Delete temporary copies on deployment from source, withdrawal or expiry.
 ### Public GitHub
 
 - For issue, PR, and comment bodies, write brief, technical, dry prose without losing material detail; after factual and
-  contract checks, load and apply `humanizer` against that target style.
+  contract checks, load and apply `humanizer` for that style. Preview final text where required.
 - Keep public GitHub claims, evidence, and references supportable from the public repository. Never expose local-only
   paths, file names or contents, personal tracker IDs, or other non-public context.
 - Unless required, omit routine mechanical verification reports such as Ruff or Pyrefly results and include verification

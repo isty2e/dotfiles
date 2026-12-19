@@ -516,6 +516,10 @@ checks on final text. Recheck affected claims and output after edits.
   apply `jujutsu` first.
 - Before repository design or implementation, check for maintained LikeC4 models. If present, load and apply
   `likec4-modeling`. Fixtures and archives alone don't count.
+- Asked to document architecture? Honor specified formats and project conventions. If neither sets the format,
+  load and apply `likec4-modeling` and draft in LikeC4. In that case, ask before putting the model in the repo
+  unless format choice was delegated. Code changes or questions alone don't authorize adoption. Tool installs
+  need separate authorization.
 - Test behavior and contracts. Don't test docs by matching prose or APIs by symbol presence or absence. For literal
   output contracts, test the producer, not its documentation.
 - Before editing home config, find its canonical source and check how edits take effect. For these dotfiles see

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@ff636bf72ece749632a00a91e637cb039e985cc8 -->
+<!-- BASE: Standigm/agent-commons@f37e57fcbe7eb66c0462b04cd2b477046101eb90 -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -307,12 +307,22 @@ checks.
 Select by decision or explicitly supported workflow, not keywords. Names/descriptions: discovery only. Shared skills:
 installed agent-commons (including host namespace) or project-adopted copies.
 
+**Per question**, check triggers here and in selected skills. Don't preload on mention or wait for suspected defects.
+Apply every triggered skill immediately, including when it must decide its own scope.
+
 First selection per agent context, even indirectly: load and apply full current `SKILL.md`. Follow applicable
 skill-relative references. Reuse body until context loss or observed revision change; no polling. Perform required
 judgments and checks. Existing notes and evidence suffice unless separate artifacts required.
 
-**Per question**, use all skills triggered here or in selected skills. Return answer or blocker; check action against
-combined answers. Examples don't narrow rules. Routes don't authorize, delegate or require following every link.
+Concrete cue, unclear fit? Find first missing fact. Make a small, safe, permitted check to distinguish cases. If that
+needs a skill or can't precede a dependent decision, action or evidence loss, apply the skill for that prerequisite
+first. Reassess immediately.
+
+Missing facts alone don't trigger downstream skills. Required evidence unobtainable? Report gap; block only dependent
+decisions.
+
+Return answer or blocker; check action against combined answers. Examples don't narrow rules. Routes don't authorize,
+delegate or require following every link.
 
 - Underway? Return new evidence to same pass
 - Answered? Inspect result and evidence; reuse while applicable. Before reopening identify what changed or may not
@@ -350,10 +360,11 @@ or counterexamples to shared interpretations or decisions.
   record. `requestedPath` alone doesn't establish `actualPath`.
 - `contract-design`: material interface, representation or enforcement decisions, shared protocols, scattered, repeated,
   competing or bypassable interpretations. Apply `domain-modeling` above to open domain questions before choosing form.
-- `effects-and-recovery`: effects, persistence, concurrency, resource limits, retries, recovery or execution environment
-  can change promised outcome.
+- `effects-and-recovery`: concrete path for effects, persistence, concurrency, resource limits, retries, recovery or
+  execution environment to change promised outcome (including reproducibility) or safe next action. Not I/O alone.
 - `partial-failure-review`: batch item or contributor can fail, be absent, unsupported or inapplicable. Include
-  fail-fast, filtering and fallback.
+  fail-fast, filtering and fallback (even defaulting after one failure). Single-source success or exception alone
+  doesn't qualify.
 - `scientific-validity-review`: assess whether method, model, simulation or analysis supports scientific or statistical
   claims, including implicit ones in formulas, unit conversions, benchmarks and figures. Check result selection even if
   computation is correct.
@@ -363,11 +374,11 @@ or counterexamples to shared interpretations or decisions.
     siblings. In those cases use this skill for repeated prefixes beyond platform or discovery markers like `test_`, or
     domains repeated across role directories.
   - No name-only trigger for local edits within existing responsibilities.
-- `compatibility-audit`: before claiming safety for downstream-visible changes, including fields, IDs, ordering, errors,
-  CLI behavior, files and serialization.
-- `simplification-review`: adding or retaining potentially unnecessary complexity at material cost, even without
-  proposed cuts; also material cuts or removals potentially weakening enforcement. Whole-repo search for cuts only on
-  explicit request.
+- `compatibility-audit`: plausible downstream exposure (e.g. fields, IDs, ordering, errors, CLI behavior, files,
+  serialization). Apply before claiming safety, even with unknown consumers.
+- `simplification-review`: material cuts risking weaker enforcement; added or retained complexity at material,
+  potentially avoidable cost (e.g. keeping copies in sync). Include additions-only diffs. Whole-repo search for cuts
+  only on explicit request.
 - `edge-case-hunt`: requested hunts, recurring rare failures or interacting risks unresolved by targeted checks. Focused
   property-based search or shrinking: use its testing guidance without starting wider hunt.
 
@@ -427,7 +438,8 @@ Even for one-off calculations and disposable scripts. Checker and structural aud
 
 ## Delegation
 
-You may delegate when you expect a net benefit, not out of habit.
+You may delegate when you expect a net benefit, not out of habit. Parent–child rules apply to managed subagents, not
+independent peers.
 
 Keep results independently checkable. Never bypass permissions or parent-only review. Further delegation requires
 explicit depth and scope from original coordinator.

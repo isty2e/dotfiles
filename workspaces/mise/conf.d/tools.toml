@@ -37,7 +37,6 @@ fzf = "latest"
 yazi = { version = "latest", libc = "musl" }
 ast-grep = "latest"
 codegraph = "latest"
-"npm:@zvec/zvec-grep" = { version = "latest", allow_builds = ["@zvec/zvec-grep"] }
 
 # Repository delivery and task execution
 github-cli = "latest"
@@ -57,6 +56,11 @@ shfmt = "latest"
 oxfmt = "latest"
 oxlint = "latest"
 jj = "latest"
+
+# CUDA plugin downloads need npm's CLI, not mise's embedded package manager.
+[tools."npm:@zvec/zvec-grep"]
+version = "latest"
+postinstall = 'npm --prefix "$MISE_TOOL_INSTALL_PATH/node_modules/@zvec/zvec-grep" run postinstall'
 
 # Keep the CLI independent of the Pixi base and the shell's Python provider.
 [tools."pypi:pre-commit"]

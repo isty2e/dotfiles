@@ -37,7 +37,7 @@ names = [
   "simplification-review",
   "verification-before-completion",
 ]
-source = { git = "https://github.com/Standigm/agent-commons.git", path = "skills", ref = "refs/heads/feat/shared-guidance-redesign" }
+source = { git = "https://github.com/Standigm/agent-commons.git", path = "skills", ref = "main" }
 
 [[skill_group]]
 names = [
@@ -54,7 +54,7 @@ names = [
   "security-audit",
   "typst-author",
 ]
-source = { git = "https://github.com/isty2e/agent-skills.git", path = ".", ref = "refs/heads/feat/agent-commons-0.12" }
+source = { git = "https://github.com/isty2e/agent-skills.git", path = ".", ref = "main" }
 
 [[skill]]
 name = "ast-grep"

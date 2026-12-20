@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@1773622688a3b37b4aa0edd43c28f4134a923e99 -->
+<!-- BASE: Standigm/agent-commons@abe6dee6aae72f89811537e760bffd9dd41a8ff4 -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -141,6 +141,7 @@ Revisit overall goal when choosing work blocks, including whether to continue af
 immediately on:
 
 - drift from request or local gains leaving main problem largely unsolved
+- net code growth across a change meant to simplify or share code
 - repeated failures, fixes undoing earlier fixes or similar issues across paths or iterations
 - stalls, including iterations with neither progress nor new information
 
@@ -217,9 +218,10 @@ Design or implementation: use [design cycle](#design-cycle) for material decisio
 Material: plausible alternative could change supported outcome, enforcement or verification. Even one write retry can
 qualify.
 
-Before reuse, verify accepted decision covers each instance's inputs, assumptions and interactions. Code similarity
-alone insufficient. Use or add a brief explanation in task context: which decision and why it applies. Shared rationale
-once, exceptions separately. No separate document or template needed.
+Before reuse, verify accepted decision covers each instance's inputs, assumptions and interactions, including added work
+to keep representations in sync. Code similarity alone insufficient. Use or add a brief explanation in task context:
+which decision and why it applies. Shared rationale once, exceptions separately. No separate document or template
+needed.
 
 Reuse applicable design and plan-attack results. Each new implementation still needs review and targeted verification.
 Batch where coverage permits; review before dependent work relies on changes.

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@abe6dee6aae72f89811537e760bffd9dd41a8ff4 -->
+<!-- BASE: Standigm/agent-commons@51f21706bfe51c5738411a04b5bc27988aa8135d -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -313,8 +313,9 @@ installed agent-commons (including host namespace) or project-adopted copies.
 Apply every triggered skill immediately, including when it must decide its own scope.
 
 First selection per agent context, even indirectly: load and apply full current `SKILL.md`. Follow applicable
-skill-relative references. Reuse body until context loss or observed revision change; no polling. Perform required
-judgments and checks. Existing notes and evidence suffice unless separate artifacts required.
+skill-relative references. For each document, reuse the selected copy's text if still in this agent's context with no
+observed revision change. Otherwise load and apply the current text. Don't poll for changes. Perform required judgments
+and checks. Existing notes and evidence suffice unless separate artifacts required.
 
 Concrete cue, unclear fit? Find first missing fact. Make a small, safe, permitted check to distinguish cases. If that
 needs a skill or can't precede a dependent decision, action or evidence loss, apply the skill for that prerequisite

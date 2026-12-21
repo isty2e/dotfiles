@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@51f21706bfe51c5738411a04b5bc27988aa8135d -->
+<!-- BASE: Standigm/agent-commons@2a4e3513d39cca7c8230a605d4ffacfe0abec13b -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -441,8 +441,11 @@ Even for one-off calculations and disposable scripts. Checker and structural aud
 
 ## Delegation
 
-You may delegate when you expect a net benefit, not out of habit. Parent–child rules apply to managed subagents, not
-independent peers.
+Delegate when beneficial under governing instructions and the active mode's permissions. Default to independent peers.
+Apply subagent rules only to explicit parent–child relationships.
+
+Give each peer the full review request, including on re-review. Never split or narrow it unless the user explicitly
+asks.
 
 Keep results independently checkable. Never bypass permissions or parent-only review. Further delegation requires
 explicit depth and scope from original coordinator.

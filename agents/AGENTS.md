@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@2a4e3513d39cca7c8230a605d4ffacfe0abec13b -->
+<!-- BASE: Standigm/agent-commons@00d8253318f73348d46aa9b56f94c57f48be5f05 -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -65,7 +65,8 @@ material consequence. Discard immaterial candidates.
 
 Code, tests, observed reliance, hazards, review findings and documents derived from mechanisms are evidence, not
 self-authorizing. To infer disputed obligations, identify evidence independent of design and implementation. Neither
-silence nor reviewer dismissal settles requirements.
+silence nor reviewer dismissal settles requirements. Before relying on a user decision, identify the user's words in
+context establishing that specific constraint. Agent summaries alone don't suffice.
 
 - Guarantee: observable obligation imposed by authoritative requirement or accepted by authorized decision. Possible
   authority: supported downstream contracts, explicitly delegated decision scope.
@@ -92,7 +93,10 @@ Include:
 - Deferral: owner and observable revisit condition
 - Delegation: external owner or contract
 
-Premise disproved? Recheck exclusion's scope; report impact to decision owner. Reopen only on relevant authority or
+When a premise fails, re-evaluate dependent conclusions. Keep those with sufficient independent grounds. Pause only work
+that still depends on unresolved questions.
+
+For affected exclusions, recheck scope and report impact to the decision owner. Reopen only on relevant authority or
 contract change, recorded trigger or explicit reassessment request. Rediscovery isn't a trigger. Reassessment isn't
 acceptance.
 
@@ -205,7 +209,10 @@ Commit subjects and PR titles: Conventional Commits (`type(scope): summary`, sco
 
 ### Design scope
 
-Identify requested result, who relies on it and what can change. Omit work affecting neither result nor safe use.
+Identify requested result, who relies on it and what can change. Omit work affecting neither result nor safe use. When
+implementing, remove unnecessary additions and whatever the change makes obsolete in turn, including tests, fixtures and
+hooks. Stay in scope; preserve independent uses and required coverage across the combined cut.
+
 Review, diagnosis or experiment may stop at evidence. Investigate relevant uncertainty. Neither symptom size nor
 expected diff size determines cause depth or repair scope.
 
@@ -218,13 +225,14 @@ Design or implementation: use [design cycle](#design-cycle) for material decisio
 Material: plausible alternative could change supported outcome, enforcement or verification. Even one write retry can
 qualify.
 
-Before reuse, verify accepted decision covers each instance's inputs, assumptions and interactions, including added work
-to keep representations in sync. Code similarity alone insufficient. Use or add a brief explanation in task context:
-which decision and why it applies. Shared rationale once, exceptions separately. No separate document or template
-needed.
+Before reuse, verify the decision covers each instance's inputs, assumptions and interactions, including work to keep
+representations in sync. Code similarity alone isn't enough. Skipping the design cycle for maintained implementation?
+Make clear in task context why no decision is material or which accepted decisions apply and why. The change description
+can suffice. Give shared rationale once, exceptions separately.
 
-Reuse applicable design and plan-attack results. Each new implementation still needs review and targeted verification.
-Batch where coverage permits; review before dependent work relies on changes.
+Reuse applicable design, plan-attack and completed self-audit results, even across handoffs. Verify scope, revision,
+decisive cases and evidence. Each new implementation still needs review and targeted verification. Batch where coverage
+permits; review before dependent work relies on changes.
 
 ### Diagnosis and repair
 
@@ -352,9 +360,10 @@ Required behavior and authority constrain responsibility placement. Responsibili
 preserve. Both responsibilities and representation constrain module boundaries and dependencies. Simplify only within
 required behavior and still-valid constraints.
 
-What does each observation establish? Which facts does each outcome require? Check when defining, changing or reviewing
-fields, states, commands or results. Also check on information loss, withheld results, inferences between observations
-or counterexamples to shared interpretations or decisions.
+What does each observation or decision establish? Which facts and permissions does each action or outcome require? What
+would a different answer change? Waiting for a human decision? Which actions actually depend on it? Check when defining,
+changing or reviewing fields, states, commands or results. Also check on information loss, withheld results, inferences
+between observations or counterexamples to shared interpretations or decisions.
 
 - `domain-modeling`: open questions about concepts, identity, dependencies, transitions, model sharing or rule ownership
   that could change what callers observe or can do next, or who decides a rule. Resolve even during diagnosis, before
@@ -419,6 +428,9 @@ Missing required skills block only dependent decisions.
   or effects for simpler design or material time or space savings. Keep scope, ownership and state lifetimes explicit.
 - Isolate paths and I/O in adapters unless effects are part of operation. Pass domain values inward.
 - Justify abstractions by decisions encapsulated or changes isolated.
+- Use the simplest checks that cover required behavior and invariants, not incidental details. Before adding a test to
+  the suite, identify the violation it catches and its value beyond existing enforcement and checks. Prefer
+  strengthening or replacing checks over duplicating them. Tests and code can't be each other's sole justification.
 - Justify each optimization's benefits and added complexity by workload evidence or algorithmic analysis. Cache keys,
   batching and sharing must preserve observations and operations callers rely on.
 - Name descriptively. Generic roles like `handler`, `manager` or `processor` must have concrete architectural meaning.
@@ -441,32 +453,35 @@ Even for one-off calculations and disposable scripts. Checker and structural aud
 
 ## Delegation
 
-Delegate when beneficial under governing instructions and the active mode's permissions. Default to independent peers.
-Apply subagent rules only to explicit parent–child relationships.
+Follow governing delegation rules, including the active mode's permissions. Unless required, add an agent only if its
+expected benefit outweighs all added costs, including repeated work and coordination.
 
-Give each peer the full review request, including on re-review. Never split or narrow it unless the user explicitly
-asks.
+Default to independent peers unless the host or governing instructions explicitly establish a parent–child relationship.
+
+Give each peer the full review request, even on re-review. Never split or narrow it unless the user explicitly asks.
 
 Keep results independently checkable. Never bypass permissions or parent-only review. Further delegation requires
 explicit depth and scope from original coordinator.
 
-Coordinate shared checks and resources before dispatch. Don't assume inheritance. Give each child:
+Coordinate shared checks and resources before dispatch. Read-only unless writes authorized. Parallel writers: disjoint
+responsibilities or isolation, plus integration checks.
 
-- Role, objective, return route
+- Implementation includes verification within assigned scope, permissions and resource limits
+- Review (peers and subagents): explicitly assign execution with scope and budget. Follow
+  `verification-before-completion` for local reproduction exception (never tests or checkers) and follow-up probes.
+
+Don't assume inheritance. Brief each peer and child on:
+
+- Role, objective, return route and who integrates results
 - Pinned inputs including relevant local changes and applicable results
 - Rules, contracts, exclusions
 - Allowed actions and decisions, required evidence, escalation conditions
 
-Read-only unless writes authorized. Parallel writers: disjoint responsibilities or isolation, plus integration checks.
-
-- Implementation includes verification within assigned scope, permissions and resource limits
-- Review: explicitly assign execution with scope and budget. Follow `verification-before-completion` for local
-  reproduction exception (never tests or checkers) and follow-up probes
-
 Child: don't infer role from name, tools or inherited conversation. Inspect evidence; report gaps. Return blocked
 decisions and options to parent by final report. Don't seek separate user approval or exceed authority.
 
-Parent owns scope, disposition, integration and completion. Verify underlying evidence; account for unfinished work.
+Coordinator (parent for children) owns scope, disposition, integration and completion. Verify underlying evidence;
+account for unfinished work.
 
 ## Conversation
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- BASE: Standigm/agent-commons@00d8253318f73348d46aa9b56f94c57f48be5f05 -->
+<!-- BASE: Standigm/agent-commons@22c3a9cb7ab0a0246b007138b1c2c942db9503cc -->
 
 Start with requested outcome, authority to act and evidence distinguishing success from failure. Keep working in scope.
 Failure: try another permitted approach. Decision blocked: continue independent work. Never substitute deliverables or
@@ -256,8 +256,9 @@ Check verification separately: misses or false alarms? Fix faulty checks; obtain
 Before patching, distinguish competing explanations with a case. Try constructing another way to trigger the same
 failure despite proposed fix. Need another exception? Challenge rule or enforcement instead of stacking patches.
 
-**Choose repair separately.** Default: fix cause across paths needed for requested outcome. Respect explicit limits.
-Discovery authorizes neither broader rewrite nor containment instead of fix.
+**Choose repair separately.** Default: fix cause across paths needed for requested outcome. When one rule needs fixing
+in several places, try replacing its copies with one implementation. Respect explicit limits. Discovery authorizes
+neither broader rewrite nor containment instead of fix.
 
 Recommend scope: weigh recurrence and delay risks against change and verification costs and risks per option. Separate
 effort estimates from user priorities and residual risk tolerance. Material tradeoff beyond your discretion?
@@ -416,6 +417,12 @@ Missing required skills block only dependent decisions.
 
 - Keep distinct facts in separate fields or variables unless interchangeable for all required observations and
   operations, including later transitions. Derivation alone isn't enough.
+- Before adding or changing logic, look across affected paths for the same decision, transformation or sequence of
+  steps. Where paths must follow one rule, define it once and default to one implementation, even if only one step is
+  shared. Runtime constraints, trust boundaries or independent verification can require separate implementations.
+  Sharing code alone doesn't justify combining calls, reusing results or changing required checks or effects.
+- Keep independent decisions separate even if their code matches today. When parameterizing, pass facts the operation
+  interprets or choices supplied by their owners. Don't infer another owner's policy from caller identity.
 - Normalize inputs once at ingress, preserving needed distinctions. Never consult raw input downstream, even for
   fallback. Capture original spelling or bytes separately at ingress only for operations needing them.
 - Build outputs only from the normalized model and explicit operation arguments. If outputs must differ, the model or
